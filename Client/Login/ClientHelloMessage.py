@@ -1,5 +1,3 @@
-from Server.Login.LoginFailedMessage import LoginFailedMessage
-
 from Utils.Reader import BSMessageReader
 
 class ClientHelloMessage(BSMessageReader):
@@ -9,8 +7,11 @@ class ClientHelloMessage(BSMessageReader):
         self.client = client
 
     def decode(self):
-        pass
+        self.major = self.read_int()
+        self.minor = self.read_int()
+        self.build = self.read_int()
+        self.content_hash = self.read_string()
 
     def process(self):
-        self.player.err_code = 8
-        LoginFailedMessage(self.client, self.player, "The server does not support your version").send()
+        # Accept all versions for now - actual version check happens in LoginMessage
+        pass
