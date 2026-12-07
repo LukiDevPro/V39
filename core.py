@@ -12,6 +12,7 @@ from Logic.LogicMessageFactory import packets
 from Utils.Config import Config
 from Utils.Helpers import Helpers
 from shared import connected_ips
+from quests import auto_quests
 
 addr = {}
 block = []
@@ -44,6 +45,7 @@ class Server:
 
         Thread(target=self.monitor_load, daemon=True).start()
         Thread(target=self.clean_database_periodically, daemon=True).start()
+        Thread(target=self.generate_quests_periodically, daemon=True).start()
         #Thread(target=self.ensure_start_py_running, daemon=True).start()
 
     def clear_blocked_ips_in_config(self):
@@ -101,6 +103,15 @@ class Server:
                     conn.commit()
             except Exception as e:
                 log_info(f"Ошибка очистки базы данных: {e}")
+
+    def generate_quests_periodically(self):
+        while True:
+            time.sleep(86400)  # 24 hours
+            try:
+                auto_quests.generator()
+                log_info("Ежедневные квесты сгенерированы.")
+            except Exception as e:
+                log_info(f"Ошибка генерации квестов: {e}")
 
 # def ensure_start_py_running(self):
 #     """Ensure start.py is always running."""

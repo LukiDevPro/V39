@@ -3,6 +3,7 @@ from Logic.Commands.Server.LogicTropRoad import LogicTropRoad
 from Logic.Commands.Server.LogicBrawlerDataCommand import LogicBrawlerDataCommand
 from Logic.Commands.Client.LogicBoxDataCommand import LogicBoxDataCommand
 from Utils.Reader import BSMessageReader
+from quests import auto_quests
 
 class LogicClaimRankUpRewardCommand(BSMessageReader):
     def __init__(self, client, player, initial_bytes):
@@ -92,3 +93,4 @@ class LogicClaimRankUpRewardCommand(BSMessageReader):
                 LogicBrawlerDataCommand(self.client, self.player, 30).send()
         self.player.Troproad = self.player.Troproad + 1
         DataBase.replaceValue(self, "Troproad", self.player.Troproad)
+        auto_quests.trop(self.player.low_id)

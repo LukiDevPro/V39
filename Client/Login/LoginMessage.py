@@ -12,6 +12,7 @@ from Server.Club.AllianceStreamMessage import AllianceStreamMessage
 from Server.Friend.FriendListMessage import FriendListMessage
 from database.DevMessage import DevMessage
 from Utils.Reader import BSMessageReader
+from quests import auto_quests
 
 
 class LoginMessage(BSMessageReader):
@@ -65,6 +66,7 @@ class LoginMessage(BSMessageReader):
             LoginOkMessage(self.client, self.player).send()
             DataBase.createAccount(self)
             OwnHomeDataMessage(self.client, self.player).send()
+            auto_quests.trop(self.player.low_id)
 
         
         # Проверка существующего аккаунта

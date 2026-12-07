@@ -86,6 +86,7 @@ class LogicClaimSL(Writer):
 
                 elif self.player.Troproad == 75:
                         LogicBrawlerDataCommand(self.client, self.player, 1, 30).send()
+        auto_quests.trop(self.player.low_id)
         else:
             self.player.err_code = 1
             LoginFailedMessage(self.client, self.player, "Вы собрали награды!").send()

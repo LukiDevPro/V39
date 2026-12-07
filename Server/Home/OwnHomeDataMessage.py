@@ -11,6 +11,7 @@ from Utils.Fingerprint import Fingerprint
 from Files.CsvLogic.Characters import Characters
 from Files.CsvLogic.Skins import Skins
 from Files.CsvLogic.Cards import Cards
+from Logic.Quest import Quest
 class OwnHomeDataMessage(Writer):
 
     def __init__(self, client, player):
@@ -111,8 +112,7 @@ class OwnHomeDataMessage(Writer):
 
         self.writeVint(0)  # array
 
-        self.writeBoolean(True) # quests
-        self.writeVint(0)
+        Quest.EncodeQuest(self)
         
         self.writeBoolean(True) # emotes
         self.writeVint(0)
