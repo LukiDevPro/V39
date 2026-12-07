@@ -12,3 +12,4 @@ ipwhois
 pyrogram
 tgcrypto
 aiohttp
+requests

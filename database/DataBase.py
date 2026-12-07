@@ -143,6 +143,63 @@ class DataBase:
         self.cur.execute(f"SELECT * FROM plrs WHERE lowID=?", (ID,))
         return self.cur.fetchone()
         self.conn.close()
+    
+    def loadOtherAccount(self, client_id):
+        self.conn = sql.connect("database/Player/plr.db")
+        self.cur = self.conn.cursor()
+        self.cur.execute("SELECT * FROM plrs WHERE lowID=?", (client_id,))
+        user_data = self.cur.fetchone()
+        self.conn.close()
+        if user_data:
+            self.player.low_id = user_data[1]
+            self.player.name = user_data[2]
+            self.player.trophies = user_data[3]
+            self.player.gold = user_data[4]
+            self.player.gems = user_data[5]
+            self.player.starpoints = user_data[6]
+            self.player.tickets = user_data[7]
+            self.player.Troproad = user_data[8]
+            self.player.profile_icon = user_data[9]
+            self.player.name_color = user_data[10]
+            self.player.club_low_id = user_data[11]
+            self.player.club_role = user_data[12]
+            self.player.brawler_id = user_data[14]
+            self.player.skin_id = user_data[15]
+            self.player.room_id = user_data[16]
+            self.player.box = user_data[17]
+            self.player.bigbox = user_data[18]
+            self.player.online = user_data[19]
+            self.player.vip = user_data[20]
+            self.player.player_experience = user_data[21]
+            self.player.ccc = user_data[23]
+            self.player.trioWINS = user_data[24]
+            self.player.sdWINS = user_data[25]
+            self.player.theme = user_data[26]
+            self.player.BPTOKEN = user_data[27]
+            self.player.BPXP = user_data[28]
+            self.player.quests = json.loads(user_data[29])
+            try:
+                self.player.freepass = json.loads(user_data[30])
+            except:
+                self.player.freepass = (user_data[30])
+            try:
+                self.player.buypass = json.loads(user_data[31])
+            except:
+                self.player.buypass = (user_data[31])
+            self.player.notifRead = user_data[32]
+            self.player.notifRead2 = user_data[33]
+            self.player.ip_address = user_data[34]
+            self.player.creation_date = user_data[35]
+            self.player.Region = user_data[36]
+            friends = json.loads(user_data[22])
+            brawlerData = json.loads(user_data[13])
+            self.player.highest_trophies = brawlerData["highest_trophies"]
+            self.player.brawlers_trophies = brawlerData["brawlersTrophies"]
+            self.player.UnlockedBrawlers = brawlerData["UnlockedBrawlers"]
+            self.player.UnlockedSkins = brawlerData["UnlockedSkins"]
+            self.player.brawlerPowerLevel = brawlerData["brawlerPowerLevel"]
+            self.player.brawlerPoints = brawlerData["brawlerPoints"]
+            self.player.brawlers_spg_unlock = brawlerData["brawlersSpgUnlock"]
     def set2All(self, var, val):
         self.conn = sql.connect("database/Player/plr.db")
         self.cur = self.conn.cursor()

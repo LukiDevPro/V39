@@ -50,7 +50,7 @@ class LogicBoxDataCommand(Writer):
             DataBase.replaceValue(self, 'box', self.player.box)
             self.boxid = 10
         elif self.boxid == 4:  # Big Box
-            self.player.bigbox = self.player.box - 10
+            self.player.bigbox = self.player.bigbox - 10
             DataBase.replaceValue(self, 'bigbox', self.player.bigbox)
             self.boxid = 12
         elif self.boxid == 3:  # Shop Box
@@ -61,7 +61,7 @@ class LogicBoxDataCommand(Writer):
             self.player.gems = self.player.gems - 250
             DataBase.replaceValue(self, 'gems', self.player.gems)
             self.boxid = 12
-        elif self.boxid == 4:  # Shop Mega Box
+        elif self.boxid == 2:  # Shop Mega Box
             self.player.gems = self.player.gems - 500
             DataBase.replaceValue(self, 'gems', self.player.gems)
             self.boxid = 11

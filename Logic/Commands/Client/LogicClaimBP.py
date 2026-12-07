@@ -1,3 +1,8 @@
+from database.DataBase import DataBase
+from Logic.Commands.Client.LogicBoxDataCommand import LogicBoxDataCommand
+from Logic.LogicBP import LogicBP
+from Utils.Writer import Writer
+
 class LogicClaimBP(Writer):
     def encode(self, client, player, id, k, bp, id2=0):
         self.client = client
