@@ -14,6 +14,9 @@ from database.DevMessage import DevMessage
 from Utils.Reader import BSMessageReader
 from quests import auto_quests
 
+def log_info(*args):
+    print('[ИНФО]', *args)
+
 
 class LoginMessage(BSMessageReader):
     def __init__(self, client, player, initial_bytes):  # Убираем аргумент server
