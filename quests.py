@@ -3,6 +3,7 @@ import random
 import json
 
 class auto_quests():
+    @staticmethod
     def generator():
         conn = sqlite3.connect("database/Player/plr.db")
         cursor = conn.cursor()
@@ -13,12 +14,11 @@ class auto_quests():
             lowID = player[0]
             data = json.loads(player[1])
             unlocked = [int(key) for key, value in data['UnlockedBrawlers'].items() if value == 1]
-            unlocked_brawlers = random.choice([unlocked])
             quests = []
 
             trophies = player[2]
 
-            if trophies < 300:
+            if trophies < 300 or not unlocked:
                 continue
 
             cursor.execute("SELECT quests FROM plrs WHERE lowID = ?", (lowID,))
@@ -29,7 +29,7 @@ class auto_quests():
                 conn.commit()
 
             for i in range(6):
-                brawler_id = random.choice(unlocked_brawlers)
+                brawler_id = random.choice(unlocked)
                 win_count = random.randint(3, 8)
                 prize = random.choice([100, 200, 400, 500, 550])
                 gm = random.choice([0, 6, 3])
@@ -40,7 +40,8 @@ class auto_quests():
             conn.commit()
         conn.close()
 
-    def trop(self, ID):
+    @staticmethod
+    def trop(ID):
         conn = sqlite3.connect("database/Player/plr.db")
         cursor = conn.cursor()
         
@@ -54,12 +55,11 @@ class auto_quests():
         lowID = player_data[0]
         data = json.loads(player_data[1])
         unlocked = [int(key) for key, value in data['UnlockedBrawlers'].items() if value == 1]
-        unlocked_brawlers = random.choice([unlocked])
         quests = []
 
         trophies = player_data[2]
 
-        if trophies < 300:
+        if trophies < 300 or not unlocked:
             conn.close()
             return
 
@@ -72,7 +72,7 @@ class auto_quests():
             conn.commit()
 
         for i in range(6):
-            brawler_id = random.choice(unlocked_brawlers)
+            brawler_id = random.choice(unlocked)
             win_count = random.randint(3, 8)
             prize = random.choice([100, 200, 400, 500, 550])
             gm = random.choice([0, 6, 3])
