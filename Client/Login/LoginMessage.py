@@ -67,26 +67,39 @@ class LoginMessage(BSMessageReader):
             self.player.token = Helpers().randomStringDigits()
             self.player.high_id = 0
             self.player.state = 2  # Skip tutorial
+            log_info(f"[DEBUG] Sending LoginOkMessage to new player {self.player.low_id}")
             LoginOkMessage(self.client, self.player).send()
+            log_info(f"[DEBUG] Creating account for {self.player.low_id}")
             DataBase.createAccount(self)
+            log_info(f"[DEBUG] Sending OwnHomeDataMessage to new player {self.player.low_id}")
             OwnHomeDataMessage(self.client, self.player).send()
+            log_info(f"[DEBUG] Generating quests for new player {self.player.low_id}")
             auto_quests.trop(self.player.low_id)
+            log_info(f"[DEBUG] New account creation complete for {self.player.low_id}")
 
         
         # Проверка существующего аккаунта
         if self.player.low_id >= 2:
             self.player.state = 2  # Skip tutorial
+            log_info(f"[DEBUG] Sending LoginOkMessage to {self.player.low_id}")
             LoginOkMessage(self.client, self.player).send()
+            log_info(f"[DEBUG] Sending OwnHomeDataMessage to {self.player.low_id}")
             OwnHomeDataMessage(self.client, self.player).send()
             try:
+                log_info(f"[DEBUG] Sending MyAllianceMessage to {self.player.low_id}")
                 MyAllianceMessage(self.client, self.player, self.player.club_low_id).send()
+                log_info(f"[DEBUG] Sending AllianceStreamMessage to {self.player.low_id}")
                 AllianceStreamMessage(self.client, self.player, self.player.club_low_id, 0).send()
                 DataBase.GetmsgCount(self, self.player.club_low_id)
-            except:
+            except Exception as e:
+                log_info(f"[ERROR] Alliance messages failed: {e}")
                 MyAllianceMessage(self.client, self.player, 0).send()
                 AllianceStreamMessage(self.client, self.player, 0, 0).send()
+            log_info(f"[DEBUG] Sending FriendListMessage to {self.player.low_id}")
             FriendListMessage(self.client, self.player).send()
+            log_info(f"[DEBUG] Sending DevMessage to {self.player.low_id}")
             DevMessage(self.client, self.player).send()
+            log_info(f"[DEBUG] Login complete for {self.player.low_id}")
         else:
             self.player.err_code = 8
             LoginFailedMessage(self.client, self.player, "Аккаунт не найден, удалите все данные о игре!").send()
