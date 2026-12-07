@@ -34,6 +34,9 @@ class LoginMessage(BSMessageReader):
         with open('config.json', 'r') as config:
             settings = json.load(config)
         
+        # Version check - accept all versions for now
+        # self.major, self.minor, self.build are read in decode()
+        
         # Проверка на бан
         if self.player.low_id in settings['banID']:
             print("banned")
@@ -63,6 +66,7 @@ class LoginMessage(BSMessageReader):
                 self.player.low_id = 2
             self.player.token = Helpers().randomStringDigits()
             self.player.high_id = 0
+            self.player.state = 2  # Skip tutorial
             LoginOkMessage(self.client, self.player).send()
             DataBase.createAccount(self)
             OwnHomeDataMessage(self.client, self.player).send()
@@ -71,6 +75,7 @@ class LoginMessage(BSMessageReader):
         
         # Проверка существующего аккаунта
         if self.player.low_id >= 2:
+            self.player.state = 2  # Skip tutorial
             LoginOkMessage(self.client, self.player).send()
             OwnHomeDataMessage(self.client, self.player).send()
             try:

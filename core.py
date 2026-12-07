@@ -262,14 +262,25 @@ class ClientThread(Thread):
                         self.bytes_received_in_last_second = 0
                         self.last_packet_time = time.time()
 
+                    log_info(f"[DEBUG] Packet ID: {packet_id}, Length: {length}")
+
                     if packet_id in packets:
-                        message = packets[packet_id](self.client, self.player, data)
-                        message.decode()
-                        message.process()
+                        try:
+                            message = packets[packet_id](self.client, self.player, data)
+                            message.decode()
+                            message.process()
+                        except Exception as e:
+                            log_info(f"[ERROR] Packet {packet_id} failed: {e}")
+                            import traceback
+                            traceback.print_exc()
+                    else:
+                        log_info(f"[WARN] Unknown packet ID: {packet_id}")
                 else:
                     break
         except Exception as e:
             log_info(f"[ERROR] У клиента Ошибка - {client_ip}: {e}")
+            import traceback
+            traceback.print_exc()
         finally:
             self.client.close()
             connected_ips.discard(client_ip)
